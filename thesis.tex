@@ -5,6 +5,9 @@
 \usepackage{listings, jlisting}
 \usepackage{cite}
 \usepackage{url}
+\usepackage{siunitx}
+\usepackage{subcaption}
+\usepackage{mhchem}
 \usepackage{amsmath}
 
 % ソースコードを挿入するための設定
@@ -288,26 +291,244 @@ $n$と$\theta$を演算子とみなし、量子的な要請$[n,\theta]=i$課せ�
 \subsection{マスター方程式}
 
 \chapter{方法} \label{chap:method}
+本研究では、図\ref{fig:}に示したハイブリッド系において、フォノン間に実効的なcross-Kerr相互作用が生じることを理論的に明らかにし、デバイスでの実証を行った。本章では、理論的な検討の方法ならびに、デバイスの作成と測定の方法について述べる。本章1節においては、ハイブリッド系における有効ハミルトニアンの導出方法ならびに、数値シミュレーションの方法について述べる。本章2節においては、デバイスの作成プロセスと作成に用いた装置について述べる。
+
+
 \section{理論的検討}
-\subsection{超伝導量子回路とフォノン系のハイブリッド系における有効ハミルトニアンの導出}
+\subsection{ハイブリッド系における有効ハミルトニアンの導出}
+\begin{figure}
+    \centering
+    \includegraphics[width=8cm]{fig/En_test.pdf}
+    \caption{超伝導回路とフォノンの複合系のエネルギー準位図。2つのフォノンのモードが超伝導回路と圧電結合により結合する。フォノンと超伝導回路のエネルギー差は十分に大きいものとする。フォノン間の相互作用はないものとした。}
+    \label{fig:En}
+\end{figure}
+理論的な検討を行うため、2つのフォノン系がそれぞれ超伝導回路と相互作用するモデルを想定した。
+図\ref{fig:En}に本研究で想定した系のエネルギー準位図を示す。
 
+2つの相互作用しないフォノンが、それぞれ超伝導回路と結合する。この結合は圧電結合であり、線形で示される。
+また、超伝導回路は非線形性を持つことを仮定した。さらに、超伝導回路のエネルギーは2つのフォノン系に比べて十分高いエネルギーであることを仮定した。
+
+図\ref{fig:En}に示されるハイブリッド系のハミルトニアン$\mathcal{H}$を以下で定式化した。
+\begin{align}
+    \mathcal{H} & =\mathcal{H}_{\text{ph}}+\mathcal{H}_{\text{sc}}+\mathcal{H}_{\text{int}}
+\end{align}
+ここで、フォノン系のハミルトニアンを$\mathcal{H}_{\text{ph}}$、超伝導回路のハミルトニアンを$\mathcal{H}_{\text{sc}}$、フォノン系と超伝導回路の結合を$\mathcal{H}_{\text{int}}$で示した。それぞれのハミルトニアンは以下で定義した。
+\begin{align}
+    \mathcal{H}_{\text{ph}}  & =\hbar\omega_1 a^\dag_1 a_1 +\hbar\omega_2 a_2^\dag a_2             \\
+    \mathcal{H}_{\text{sc}}  & =\hbar\omega_b b^\dag b+\hbar\frac{\alpha}{2}b^\dag b^\dag bb       \\
+    \mathcal{H}_{\text{int}} & =\hbar g_1 (a_1^\dag b+a_1b^\dag)+ \hbar g_2 (a_2^\dag b+a_2b^\dag)
+\end{align}
+ここで、$\omega_1$($\omega_2$)はフォノン1(フォノン2)の固有エネルギーを、$a^\dag_1,a_1$($^\dag_2,a_2$)はフォノン1(フォノン2)の生成、消滅演算子である。また、$\omega_b$は超伝導回路のエネルギー、$\alpha$は超伝導回路の非調和性、$b^\dag$および$b$は超伝導回路の生成および消滅演算子である。
+また、$g_1$はフォノン1と超伝導回路の結合を、$g_2$はフォノン２と超伝導回路の結合を示すパラメータである。
+
+図\ref{fig:En}に示したハイブリッド系において、超伝導回路が十分高いエネルギー場合を想定し、分散領域を仮定した。分散領域はフォノン1(およびフォノン2)と超伝導回路のエネルギー差$\Delta_1$(および$\Delta_2$)を用いて
+\begin{align}
+    \Delta_1 \gg g_1,\quad \Delta_2 \gg g_2
+    \label{eq:Detune}
+\end{align}
+で示される。この領域では、エネルギーの直接的な交換はできない\cite{}.
+
+分散領域における、有効ハミルトニアンを導出するために、Schrieffer-Wolff変換を用いた。
+Schrieffer-Wolff変換は3章　節で示したとおり、非対格の相互作用項を摂動的に展開し、近似的に対角されたハミルトニアンを得る方法である。
+式\ref{eq:Detune}で示される分散領域において、相互作用項$\mathcal{H}_{\text{int}}$は十分小さいため、Schrieffer-Wolff変換により、有効ハミルトニアンを導出した。
+
+Schrieffer-Wolff変換を行うために、反エリミート演算子$S$を以下で定義した。
+\begin{align}
+    S=\frac{g_1}{\Delta_1}(a^\dag_1b-a_1b^\dag)+\frac{g_2}{\Delta_2}(a^\dag_2b-a_2b^\dag)
+\end{align}
+これは、反エリミート性$S^\dag=-S$を満たし、Schrieffer-Wolff変換で要請される条件
+\begin{align}
+    [\mathcal{H},S]=\mathcal{H}_{\text{int}}
+\end{align}
+も同時に満たす。式\ref{fig:SWtrans}で定義した演算子$S$を用いて、有効ハミルトニアン$\mathcal{H}_{\text{eff}}$を以下で導出した。
+\begin{align}
+    \mathcal{H}_{\text{eff}}=\mathcal{H}+\frac{1}{2!}[S,\mathcal{H}_{\text{int}}]
+    \label{eq:eff}
+\end{align}
+
+\newpage
 \subsection{QuTipを用いた数値シミュレーション}
+図\ref{fig:En}に示したハイブリッド系において、フォノン1の個数状態をフォノン2をプローブとして測定可能であるかについて、数値シミュレーションによって検討した。具体的には、フォノン1がある個数状態をもって分布しているとき、フォノン2を外部から駆動したさいの、フォノン2の応答を調べた。
+数値シミュレーションの方法は、マグノンの個数状態をフォノンによって測定できることを示した先行例\cite{Dey}の方法を参考とした。
 
+数値シミュレーションには、Quamtum Toolbox in Python(QuTiP)を用いた。QuTiPは量子力学の数値計算にとかしたPythonライブラリであり、行列形式を用いて量子系の時間発展を計算することができる。QuTiPを用いて、有限事件の行列の計算を行った。
+
+スペクトルを計算するために、系のハミルトニアンと外部からの駆動を設定した。
+系のハミルトニアン$\mathcal{H}_s$は前節式\ref{eq:eff}で示される有効ハミルトニアン$\mathcal{H}_{\text{eff}}$を用いた。外部からフォノン2へ周期的な駆動を行うことを想定したため、駆動ハミルトニアン$\mathcal{H}_{\text{drive}}$は時間依存するハミルトニアン
+\begin{equation}
+    \mathcal{H}_{\text{drive}}(t)=d \cos{\omega_d t} \cdot (a_2^\dag+a_2)
+\end{equation}
+と定義した。ここで、dはドライブの強さを示すパラメータである。
+
+系のハミルトニアンと駆動ハミルトニアンを用いて、Lindblad方程式によって、系の時間発展を算出した。
+この時設定した方程式は、
+\begin{align}
+    \frac{d \rho}{d t}=-\frac{i}{\hbar}[\mathcal{H}_s+\mathcal{H}_d(t),\rho(t)]+\sum_{n=1,2} C_n\rho(t)C_n^\dag-\frac{1}{2}\{\rho(t),C_n^\dag C_n\}
+    \label{eq:lind}
+\end{align}
+ここで、$\{\, , \,\}$は半交換関係を計算することを意味する。$C_n$は外部への散逸を示し、
+\begin{align}
+    C_1 & =\sqrt{\kappa(n_{th}+1)}\cdot a_2   \\
+    C_2 & =\sqrt{\kappa n_{th}}\cdot a_2^\dag
+\end{align}
+を仮定した。ここで、$\kappa$はフォノン2の外部への散逸のレートを示す。また、$n_th$は熱浴におけるフォノン2の占有数を示し、ボーズ分布$(e^{\hbar \omega_2/k_b T}-1)^{-1}$で算出した。
+
+時間発展を計算するため、初期状態を定義した。初期状態は、フォノン1はコヒーレント状態つまり、
+\begin{align}
+    e^{\alpha}
+\end{align}
+とした。フォノン2は真空状態とした。
+
+Lindblad方程式\ref{eq:lind}をQutipによって計算するために、MESOLVEのライブラリを用いた。
+また、MESOLVEは行列を対格するため、それぞれのフォノンについてカットオフ次元をフォノン1は$N_1=3$,フォノン2は$N_2=5$として計算した。また、時間幅は●●として、●●まで計算した。
+
+時間発展を各ステップごとで計算し、系が平衡状態になったさいの、フォノン2の占有数を計算した。
+系が平衡状態になる、   について、平均を算出し、これを応答して評価した。また、おの応答を系のドライブ周波数$\omega_d$を変化させて実行し、スぺクトルを再現した。
+
+
+\newpage
 \section{デバイスの作成}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=7cm]{fig/device.pdf}
+    \caption{作成したデバイスの模式図。圧電性を示すc軸配向するAlN層(900nm)をもつサファイア基板(0.5mm)はバルク音響共振器として働く。超伝導回路は、NbN(150nm)/AlN(1.8nm)/NbN(150nm)のジョセフソンジャンクションを用いた。これによりバルク音響共振器のフォノンモードが圧電層により、超伝導回路と結合する。}
+    \label{fig:device}
+\end{figure}
+図\ref{fig:En}に示されるハイブリッド系を実現するデバイスとして、バルク音響共振器上に、超伝導層と絶縁層をもちいてジョセフソンジャンクションを作成した。
+図\ref{fig:device}に作成したデバイスの模式図を示す。バルク音響共振器はサファイア基板上にAlNの圧電層を積層したものである。サファイア基板の厚みは0.5 mm、AlN層の厚みは900 nmとした。
+また、ジョセフソンジャンクションは超伝導回路をNbN(Tc=K)を用い、絶縁層をAlNを用いた。NbNの層は上下200nmであり、その間に1.8 nmのAlNを積層した。このデバイスは、バルク音響共振器のフォノンモードが圧電層におって超伝導回路と結合する系であると考えられる。
+
+バルク音響共振器は、両面研磨済みの900nmのc軸配向したAlN層をもったサファイア基板2インチを購入した。この基盤を5x8 mmにダイシングを行った。
+
+ジョセフソンジャンクションはサファイア基板にNbN、AlNを積層し、エッチングすることで制作した。
+図\ref{fig:process}にジョセフソンジャンクションの作成プロセスを示した。
+(i) 洗浄済みのサファイア基板にNbNをスパッタし、真空を破らずにAlNおよびNbNを続けてスパッタした。
+(ii) このサンプルをスピンコーターによって、レジストを塗布した。
+(iii) 電子線描画(EBL)によって、ジョセフソンジャンクションの領域を定義した。
+(iv) 反応性イオンエッチング(RIE)によって、上部NbNとAlN層をエッチングした。
+なお、NbN/AlN/NbNを用いた超伝導回路の作成方法については、先行研究\cite{process_nakamura}\cite{process_wang}を参考とした。
+
+\begin{figure}
+    \centering
+    \includegraphics[width=10cm]{fig/process.pdf}
+    \caption{超伝導回路の作成方法。}
+    \label{fig:process}
+\end{figure}
+
+以下の節では、超伝導回路の作成に用いた、プロセスについて詳細な方法を述べる。
+
 \subsection{スパッタによる成膜}
+スパッタによって、NbN/AlN/NbNを成膜した。
+
+スパッタは、真空中に高電圧を印可し、ターゲットの粒子をサンプルに成膜する方法である。
+図\ref{fig:sputtering}に本研究に用いたスパッタの装置の模式図を示す。
+装置は、●●●　　（浜口さんのを参照する）
+
+図\ref{fig:process}(i)に示したプロセスにおける、スパッタの手順は以下の通りである。
+(1)サンプルを超音波洗浄により100kHzで洗浄した。
+(2)スパッタ装置の試料台にサンプルをセットした。
+(3)チャンバ内の真空度をロータリーポンプとターボ分子ポンプにより$10^{-5}$ Pa程度とした。
+(4)基板加熱を所望の温度とした。
+(5)ArガスとN2ガスをチャンバ内に送り、真空度を0.4 Paとした。
+(6)〇〇に高周波を印可した。
+(7)プラズマが生じることを確認し、シャッターを閉じた状態でプレスパッタ
+(8)NbNをスパッタ
+(9)ターゲットを交換し
+
+スパッタのサンプルホルダーの窓は4x6 mmとし、基板側面への成膜を防いだ。
+
+N2,ArのガスはNbNとAlNそれぞれについて最適化を行った。それぞれのガスはマスフローコントローラーによって流量を制御した。
+
+ターゲットはNbとAlそれぞれ、〇インチの純度●●のものを用いた。
+
+ターゲットとサンプルの位置は、●●mmとした。
+
+
+
+\begin{figure}
+    \begin{subfigure}{0.48\linewidth}
+        \centering
+        \includegraphics[width=5cm]{fig/test.pdf}
+        \caption{スパッタの装置の概要}
+    \end{subfigure}
+    \hfil
+    \begin{subfigure}{0.48\linewidth}
+        \centering
+        \includegraphics[width=5cm]{fig/test.pdf}
+        \caption{スパッタの装置の写真}
+    \end{subfigure}
+    \caption{スパッタ装置について}
+\end{figure}
 
 \subsection{スピンコート}
+ジョセフソンジャンクションの部分のみをエッチングするために、基板にNbN/AlN/NbNを成膜後にスピンコートを行った。本研究では、レジストとしてZEP520aを用いた。
+はじめ、洗浄した基板にZEP520aを一滴塗布し、スピンコーターで基板を2000 rpmで30秒間、回転させた。
+その後、ホットプレート用いて、基板を180℃で5分熱した。スピンコートにより、レジストの厚みは500nmとなる\cite{zep}。
+また、ZEPはポジティブレジストである。
 
 \subsection{電子線描画によるパターンの作成}
+図\ref{fig:process}の(iii)において、ジョセフソンジャンクションの領域を定義するために電子線描画(EBL)を用いた。電子線描画は、加速した電子によって、特定の部分を露光する装置である。
+本研究ではElionix～～～を用いて、加速電圧 80 kVの電子線を用いた。
+
+本研究では、ジョセフソンジャンクションの領域の周りとそれ以外の領域の二つの露光を別々に行った。図\ref{fig:EBL}に、EBLに用いた露光部分の概要を示す。〇色で示した部分はジョセフソンジャンクションとなる部分であり、100x100 umである。〇色で示した部分は電流値 100 pA、〇色で示した部分は 1000 pAで描画を行った。
+ここで、描画dotで近似した。
+
+電子線描画の精度を上げるために、電子線のDoseを最適化した。Doseは面積当たりの露光する電荷量を示す。使用したZEP520aの先行研究\cite{fig:EBL}を用いて、90-$\SI{150}{\micro C /cm}$の範囲で最も精度よく描画できるDoseを用いた。
+
+描画後に、露光領域のレジストを除去する現像を行った。露光後の基板をZED50に3分つけたのち、IPAに30秒つけ、もう一度IPAに10秒つけた。現像後、基板を140℃のホットプレートに乗せポストベークを行った。
+\begin{figure}
+    \begin{subfigure}{0.48\linewidth}
+        \centering
+        \includegraphics[width=5cm]{fig/test.pdf}
+        \caption{EBLにおける描画領域}
+        \label{fig:EBL}
+    \end{subfigure}
+    \hfil
+    \begin{subfigure}{0.48\linewidth}
+        \centering
+        \includegraphics[width=5cm]{fig/test.pdf}
+        \caption{装置の写真。EBLはElionix  を用いた。}
+    \end{subfigure}
+    \caption{EBLについて}
+\end{figure}
+
 
 \subsection{反応性イオンエッチング}
+図\ref{fig:process}(iv)に示したように、ジョセフソンジャンクションを定義した基板を、RIEによって上部NbとAlNをエッチングした。
+
+RIEは、高周波の電圧によりプラズマ化したガスによって、サンプルを加工する装置である。
+本研究では、SAMCO製のRIE 140 ipを用いて、CH4によってNbNとAlNをエッチングした。
+CH4によって以下の反応が行ることによって、エッチングが可能となる\cite{RIE}。
+\begin{align}
+    \ce{CF4}+2\ce{NbN}\to 2\ce{NbF3}\uparrow+\ce{N2}\uparrow+2\ce{CF}\uparrow
+\end{align}
+
+RIEを用いて、NbNを150nmならびにAlN1.8nmをエッチングした。エッチングするために、RIE内にポストベークした後のサンプルをセットし、チャンバ内を Paの真空とした。その後、CF4を〇sccmの流量で、チャンバ内を2 Paに保った。その後、高周波電源によって電圧を印可し、チャンバ内にプラズマが生じていることを確かめた。
+
+RIEの終了後に、レジストの剥離を行った。剥離は、を行った。
+
+
 
 \section{デバイスの測定方法}
+本節では、前節の方法で作成したデバイスを評価するために行った測定について述べる。
 \subsection{スペクトルの測定}
 
 \subsection{磁化測定}
+超伝導層のNbNの超伝導特性を評価するために、磁化測定を行った。NbNはバルクの超伝導転移温度が16Kを示す物質であり、超伝導転移温度以下で完全反磁性を示す\cite{NbN_Tc}。サンプルに磁場を印可したときの、磁化の応答を測定することで超伝導転移温度が測定できる。
+
+NbNの超伝導を評価するため、ことなる条件でSi基板にスパッタしたNbNの磁化応答の温度依存性を測定した。
+スパッタはArガスとN2ガスの流量と成膜時の基板温度を変化させ、スパッタ時の圧力は0.4 Paとした。
+スパッタ後にサンプルをへき開し、これを磁化測定した。
+
+本研究では、磁化測定をMagnet Propaty Measuremnt System(MPMS)によって行った。MPMSはヘリウムによって、4Kまで冷やした状態での磁化の応答をSQUIDを用いて測定する装置である。
+
+磁化の測定は、4Kからの昇温過程における磁化応答を測定した。測定はサンプルをセットし、磁場をかけない状態で4Kまで冷却をした。4Kで温度が安定したのち、試料に面直に1000 Oeを印可し、温度を4Kから16Kまで K/minで上昇させた。この際のサンプルの磁化を0.4Kごとに測定した。
+
 
 \subsection{膜厚の測定}
+図\ref{fig:device}に示した、デバイスを実現するために、NbNおよびAlNについて膜厚を測定した。膜厚の測定には膜厚計(Kytechnology)を使用した。膜厚計は試料の応答をカンチレバーによって検出し、それを電流に変換することによって測定する装置である。膜厚計は、
+
+
 
 
 \chapter{結果および考察} \label{chap:results}
